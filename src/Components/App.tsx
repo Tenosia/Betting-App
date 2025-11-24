@@ -34,13 +34,16 @@ const App: FC<Props> = props => {
         await fetchMatches('soccer_france_ligue_one')
         await refreshToken()
 
-        // if (authUser) {
-        //   await fetchBets(authUser.localId || '')
-        // }
+        if (authUser?.localId) {
+          await fetchBets(authUser.localId)
+        }
         await fetchLeagues()
-      } catch (err) {}
+      } catch (err) {
+        console.error('Error initializing app:', err)
+      }
     }
     initApp()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
